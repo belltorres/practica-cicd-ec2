@@ -43,6 +43,8 @@ jobs:
             cd ~/app-cicd
             git pull origin main
             pip3 install -r requirements.txt
-            pkill -f "[p]ython3 app.py" || true
+            if [ -f app.pid ]; then kill $(cat app.pid) 2>/dev/null || true; fi
+            fuser -k 5000/tcp 2>/dev/null || true
             nohup python3 app.py > app.log 2>&1 < /dev/null &
+            echo $! > app.pid
             echo "Despliegue completado exitosamente"
